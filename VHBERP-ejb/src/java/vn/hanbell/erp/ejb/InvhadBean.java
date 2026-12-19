@@ -5,7 +5,13 @@
  */
 package vn.hanbell.erp.ejb;
 
+import cn.hanbell.oa.ejb.VHFW003Bean;
+import cn.hanbell.oa.ejb.VHFW003Inv310Bean;
+import cn.hanbell.oa.ejb.VHFW003Inv310DetailBean;
 import cn.hanbell.oa.ejb.VHFW004Bean;
+import cn.hanbell.oa.entity.VHFW003;
+import cn.hanbell.oa.entity.VHFW003Inv310;
+import cn.hanbell.oa.entity.VHFW003Inv310Detail;
 import cn.hanbell.oa.entity.VHFW004;
 import cn.hanbell.oa.entity.VHFW004Detail;
 import cn.hanbell.util.BaseLib;
@@ -28,6 +34,7 @@ import vn.hanbell.erp.entity.Invdou;
 import vn.hanbell.erp.entity.Invdta;
 import vn.hanbell.erp.entity.InvdtaPK;
 import vn.hanbell.erp.entity.Invhad;
+import vn.hanbell.erp.entity.InvhadPK;
 import vn.hanbell.erp.entity.Invmas;
 import vn.hanbell.erp.entity.Invsys;
 import vn.hanbell.erp.entity.Invtrn;
@@ -43,6 +50,12 @@ public class InvhadBean extends SuperEJBForERP<Invhad> {
     //EJBForEFGP
     @EJB
     private VHFW004Bean vhfw004Bean;
+    @EJB
+    private VHFW003Bean vhfw003Bean;
+    @EJB
+    private VHFW003Inv310Bean vhfw003Inv310Bean;
+    @EJB
+    private VHFW003Inv310DetailBean vhfw003Inv310DetailBean;
     //EJBForERP
     @EJB
     private InvclsBean invclsBean;
@@ -67,137 +80,137 @@ public class InvhadBean extends SuperEJBForERP<Invhad> {
         super(Invhad.class);
     }
 
-//    public Boolean initByOAHKFW006(String psn) {
-//        Date date;
-//        HKFW006Inv310 h = hkfw006inv310Bean.findByPSN(psn);
-//        if (h == null) {
-//            throw new NullPointerException();
-//        }
-//        if (h.getPzno() != null && h.getPzno().length() > 5) {
-//            throw new NullPointerException("抛转单号已生成，请确认是否已抛转");
-//        }
-//        try {
-//            String facno = h.getFacno();
-//            String prono = "1";
-//            String depno = h.getDepno();
-//            String trtype = h.getTrtype();
-//            date = BaseLib.getDate("yyyy/MM/dd", BaseLib.formatDate("yyyy/MM/dd", BaseLib.getDate()));
-//            String mon = BaseLib.formatDate("yyyyMM", date);
-//            invsysBean.setCompany(facno);
-//            Invsys invsys = invsysBean.findByFacno(facno);
-//            //如果已月结就改成次月1号
-//            if (mon.equals(invsys.getLmonth())) {
-//                Calendar c = Calendar.getInstance();
-//                c.setTime(date);
-//                c.add(Calendar.MONTH, 1);
-//                c.set(Calendar.DATE, 1);
-//                date = c.getTime();
-//            }
-//            invsernoBean.setCompany(facno);
-//            String trno = invsernoBean.getTrno(facno, depno, trtype, date, true);
-//            Invhad invhad = new Invhad();
-//            InvhadPK pk = new InvhadPK();
-//            pk.setFacno(facno);
-//            pk.setProno(prono);
-//            pk.setTrno(trno);
-//            invhad.setInvhadPK(pk);
-//            invhad.setTrtype(trtype);
-//            invhad.setTrdate(date);
-//            invhad.setDepno(depno);
-//            invhad.setIocode('1');
-//            invhad.setHmark1(h.getHmark1());
-//            invhad.setHmark2(h.getHmark2());
-//            invhad.setResno(h.getResno());
-//            invhad.setFwno(h.getFwno());
-//            invhad.setKfno(h.getKfno());
-//            String srcno = h.getProcessSerialNumber().substring(4);
-//            invhad.setSourceno(srcno);
-//
-//            HKFW006 hkfw006 = hkfw006Bean.findByPSN(psn);
-//            invhad.setUserno(h.getPzuser());
-//            invhad.setIndate(date);
-//            //invhad.setCfmuserno(h.getPzuser());
-//            //invhad.setCfmdate(date);
-//            invhad.setStatus("N".charAt(0));
-//            invhad.setPrtcnt((short) 0);
-//            invhad.setVdrno("");
-//            this.setCompany(facno);
-//            persist(invhad);
-//
-//            List<HKFW006Inv310Detail> details = hkfw006inv310DetailBean.findByFSN(h.getFormSerialNumber());
-//            if (details.size() <= 0) {
-//                throw new NullPointerException();
-//            }
-//            //表身循环
-//            for (int i = 0; i < details.size(); i++) {
-//                HKFW006Inv310Detail detail = details.get(i);
-//                Invdta invdta = new Invdta();
-//                InvdtaPK invdtaPK = new InvdtaPK();
-//                invdtaPK.setFacno(facno);
-//                invdtaPK.setItnbr(detail.getItnbr());
-//                invdtaPK.setProno("1");
-//                invdtaPK.setTrno(trno);
-//                invdtaPK.setTrseq(i + 1);
-//                invdta.setInvdtaPK(invdtaPK);
-//                invdta.setTrtype(trtype);
-//                invmasBean.setCompany(facno);
-//                Invmas m = invmasBean.findByItnbr(detail.getItnbr());
-//                if (m == null) {
-//                    throw new RuntimeException(detail.getItnbr() + "ERP中不存在");
-//                }
-//                invdta.setItcls(m.getItcls());
-//                invdta.setItclscode(m.getItclscode());
-//                invdta.setTrnqy1(BigDecimal.valueOf(Double.parseDouble(detail.getNum())));
-//                invdta.setTrnqy2(BigDecimal.ZERO);
-//                invdta.setTrnqy3(BigDecimal.ZERO);
-//                invdta.setUnmsr1(m.getUnmsr1());
-//                invdta.setWareh(detail.getWareh());
-//                invdta.setIocode('1');
-//                invdta.setVarnr(detail.getVarnr());
-//                invdta.setFixnr(detail.getFixnr());
-//                //按ERP逻辑重新设置批号
-//                switch (m.getInvcls().getNrcode()) {
-//                    case '0':
-//                        invdta.setFixnr("");
-//                        invdta.setVarnr("");
-//                        break;
-//                    case '1':
-//                        invdta.setVarnr("");
-//                        break;
-//                    case '2':
-//                        invdta.setFixnr("");
-//                        break;
-//                    default:
-//                        break;
-//                }
-//                invdtaBean.setCompany(facno);
-//                invdtaBean.persist(invdta);
-//                invdtaBean.getEntityManager().flush();
-//
-//            }
-//            //加入表头备注栏位说明
-////            Invhdsc invhdsc = new Invhdsc();
-////            InvhdscPK invhdscPK = new InvhdscPK();
-////            invhdscPK.setFacno(facno);
-////            invhdscPK.setProno(prono);
-////            invhdscPK.setTrno(trno);
-////            invhdsc.setInvhdscPK(invhdscPK);
-////            invhdsc.setMark1(h.getMark1());
-////            invhdscBean.setCompany(facno);
-////            invhdscBean.persist(invhdsc);
-//            //回写ERP单号到OA
-//            h.setPzno(trno);
-//            hkfw006inv310Bean.update(h);
-//            HKFW006 fw006 = hkfw006Bean.findByPSN(psn);
-//            fw006.setPzno(trno);
-//            hkfw006Bean.update(fw006);
-//            return true;
-//        } catch (ParseException | NullPointerException | NumberFormatException ex) {
-//            log4j.error("initByOAHKFW006", ex);
-//            ex.printStackTrace();
-//            return false;
-//        }
-//    }
+    public Boolean initByOAVHFW003(String psn) {
+        Date date;
+        VHFW003Inv310 h = vhfw003Inv310Bean.findByPSN(psn);
+        if (h == null) {
+            throw new NullPointerException();
+        }
+        if (h.getPzno() != null && h.getPzno().length() > 5) {
+            log4j.info("抛转单号已生成，请确认是否已抛转");
+            return true;
+        }
+        try {
+            String facno = h.getFacno();
+            String prono = "1";
+            String depno = h.getDepno();
+            String trtype = h.getTrtype();
+            date = BaseLib.getDate("yyyy/MM/dd", BaseLib.formatDate("yyyy/MM/dd", BaseLib.getDate()));
+            String mon = BaseLib.formatDate("yyyyMM", date);
+            invsysBean.setCompany(facno);
+            Invsys invsys = invsysBean.findByFacno(facno);
+            //如果已月结就改成次月1号
+            if (mon.equals(invsys.getLmonth())) {
+                Calendar c = Calendar.getInstance();
+                c.setTime(date);
+                c.add(Calendar.MONTH, 1);
+                c.set(Calendar.DATE, 1);
+                date = c.getTime();
+            }
+            invsernoBean.setCompany(facno);
+            String trno = invsernoBean.getTrno(facno, depno, trtype, date, true);
+            Invhad invhad = new Invhad();
+            InvhadPK pk = new InvhadPK();
+            pk.setFacno(facno);
+            pk.setProno(prono);
+            pk.setTrno(trno);
+            invhad.setInvhadPK(pk);
+            invhad.setTrtype(trtype);
+            invhad.setTrdate(date);
+            invhad.setDepno(depno);
+            invhad.setIocode('1');
+            invhad.setHmark1(h.getHmark1());
+            invhad.setHmark2(h.getHmark2());
+            invhad.setResno(h.getResno());
+            invhad.setFwno(h.getFwno());
+            invhad.setKfno(h.getKfno());
+            String srcno = h.getProcessSerialNumber().substring(4);
+            invhad.setSourceno(srcno);
+
+            invhad.setUserno(h.getPzuser());
+            invhad.setIndate(date);
+            //invhad.setCfmuserno(h.getPzuser());
+            //invhad.setCfmdate(date);
+            invhad.setStatus("N".charAt(0));
+            invhad.setPrtcnt((short) 0);
+            invhad.setVdrno("");
+            this.setCompany(facno);
+            persist(invhad);
+
+            List<VHFW003Inv310Detail> details = vhfw003Inv310DetailBean.findByFSN(h.getFormSerialNumber());
+            if (details.size() <= 0) {
+                throw new NullPointerException();
+            }
+            //表身循环
+            for (int i = 0; i < details.size(); i++) {
+                VHFW003Inv310Detail detail = details.get(i);
+                Invdta invdta = new Invdta();
+                InvdtaPK invdtaPK = new InvdtaPK();
+                invdtaPK.setFacno(facno);
+                invdtaPK.setItnbr(detail.getItnbr());
+                invdtaPK.setProno("1");
+                invdtaPK.setTrno(trno);
+                invdtaPK.setTrseq(i + 1);
+                invdta.setInvdtaPK(invdtaPK);
+                invdta.setTrtype(trtype);
+                invmasBean.setCompany(facno);
+                Invmas m = invmasBean.findByItnbr(detail.getItnbr());
+                if (m == null) {
+                    throw new RuntimeException(detail.getItnbr() + "ERP中不存在");
+                }
+                invdta.setItcls(m.getItcls());
+                invdta.setItclscode(m.getItclscode());
+                invdta.setTrnqy1(BigDecimal.valueOf(Double.parseDouble(detail.getNum())));
+                invdta.setTrnqy2(BigDecimal.ZERO);
+                invdta.setTrnqy3(BigDecimal.ZERO);
+                invdta.setUnmsr1(m.getUnmsr1());
+                invdta.setWareh(detail.getWareh());
+                invdta.setIocode('1');
+                invdta.setVarnr(detail.getVarnr());
+                invdta.setFixnr(detail.getFixnr());
+                //按ERP逻辑重新设置批号
+                switch (m.getInvcls().getNrcode()) {
+                    case '0':
+                        invdta.setFixnr("");
+                        invdta.setVarnr("");
+                        break;
+                    case '1':
+                        invdta.setVarnr("");
+                        break;
+                    case '2':
+                        invdta.setFixnr("");
+                        break;
+                    default:
+                        break;
+                }
+                invdtaBean.setCompany(facno);
+                invdtaBean.persist(invdta);
+                invdtaBean.getEntityManager().flush();
+
+            }
+            //加入表头备注栏位说明
+//            Invhdsc invhdsc = new Invhdsc();
+//            InvhdscPK invhdscPK = new InvhdscPK();
+//            invhdscPK.setFacno(facno);
+//            invhdscPK.setProno(prono);
+//            invhdscPK.setTrno(trno);
+//            invhdsc.setInvhdscPK(invhdscPK);
+//            invhdsc.setMark1(h.getMark1());
+//            invhdscBean.setCompany(facno);
+//            invhdscBean.persist(invhdsc);
+            //回写ERP单号到OA
+            h.setPzno(trno);
+            vhfw003Inv310Bean.update(h);
+            VHFW003 fw003 = vhfw003Bean.findByPSN(psn);
+            fw003.setPzno(trno);
+            vhfw003Bean.update(fw003);
+            return true;
+        } catch (ParseException | NullPointerException | NumberFormatException ex) {
+            log4j.error("initByOAHKFW006", ex);
+            ex.printStackTrace();
+            return false;
+        }
+    }
 
     public Boolean initByOAVHFW004(String psn) {
 

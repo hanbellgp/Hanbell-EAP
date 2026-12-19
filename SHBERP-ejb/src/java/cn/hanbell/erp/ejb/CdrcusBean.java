@@ -375,6 +375,7 @@ public class CdrcusBean extends SuperEJBForERP<Cdrcus> {
         cdrcus.setSndcode(oa.getSndcode());
         cdrcus.setPaycode(oa.getGg113().charAt(0));
         cdrcus.setTermcode(oa.getGg112());
+        cdrcus.setTickdays(oa.getHandays1().shortValue());
         cdrcus.setHandays1(oa.getHandays1().shortValue());
         cdrcus.setSacode(oa.getGg009());
         cdrcus.setAreacode(oa.getGg008());

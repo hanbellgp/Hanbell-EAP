@@ -142,20 +142,20 @@ public class CdrqhadBean extends SuperEJBForERP<Cdrqhad> {
                 cdrqhad.setOacfuser("");
                 update(cdrqhad);
                 //如果是CRM抛转单据，反写CRM状态
-                if (cdrqhad.getCopyquono() != null) {
-                    String bcrmno = cdrqhad.getCopyquono();
-                    String pa001 = bcrmno.substring(0, 2);
-                    String pa002 = bcrmno.substring(2);
-                    REPPA ra = reppaBean.findByPK(pa001, pa002);
-                    if (ra != null) {
-                        ra.setPa027("N");
-                        ra.setPa026("N");
-                        ra.setPa519("");
-                        ra.setPa521("");
-                        ra.setPa518("4");
-                        reppaBean.update(ra);
-                    }
-                }
+//                if (cdrqhad.getCopyquono() != null) {
+//                    String bcrmno = cdrqhad.getCopyquono();
+//                    String pa001 = bcrmno.substring(0, 2);
+//                    String pa002 = bcrmno.substring(2);
+//                    REPPA ra = reppaBean.findByPK(pa001, pa002);
+//                    if (ra != null) {
+//                        ra.setPa027("N");
+//                        ra.setPa026("N");
+//                        ra.setPa519("");
+//                        ra.setPa521("");
+//                        ra.setPa518("4");
+//                        reppaBean.update(ra);
+//                    }
+//                }
             }
             return true;
         } catch (NullPointerException | NumberFormatException ex) {

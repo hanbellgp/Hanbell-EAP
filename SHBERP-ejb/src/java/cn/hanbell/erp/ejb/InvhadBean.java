@@ -459,7 +459,7 @@ public class InvhadBean extends SuperEJBForERP<Invhad> {
                 invdta.setTrnqy2(BigDecimal.ZERO);
                 invdta.setTrnqy3(BigDecimal.ZERO);
                 invdta.setUnmsr1(invmas.getUnmsr1());
-                invdta.setWareh(d.getWareh());
+                invdta.setWareh(d.getInwareh());
                 invdta.setFixnr("");
                 invdta.setVarnr("");
                 invdta.setIocode(IAA.getIocode());

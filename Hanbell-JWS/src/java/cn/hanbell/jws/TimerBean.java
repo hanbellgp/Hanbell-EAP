@@ -1376,10 +1376,10 @@ public class TimerBean {
         log4j.info("ERP-APM820费用类立账申请抛转EFGP签核轮询开始");
         List<Company> companyList;
         try {
-            companyList = eapCompanyBean.findByInitAPM811Process();
+            companyList = eapCompanyBean.findByInitAPM820Process();
             if (companyList != null && !companyList.isEmpty()) {
                 for (Company c : companyList) {
-                    createOAHKCW013ByERPAPM820(c.getCompany());
+                    createOAHKCW013ByERPAPM(c.getCompany(), "0");
                 }
             }
         } catch (Exception ex) {
@@ -1389,6 +1389,26 @@ public class TimerBean {
             companyList = null;
         }
         log4j.info("ERP-APM820费用类立账申请抛转EFGP签核轮询结束");
+    }
+
+    @Schedule(minute = "2/5", hour = "7-23", persistent = false)
+    public void createBPMProcessByERPAPM826() {
+        log4j.info("ERP-APM826费用类立账申请抛转EFGP签核轮询开始");
+        List<Company> companyList;
+        try {
+            companyList = eapCompanyBean.findByInitAPM826Process();
+            if (companyList != null && !companyList.isEmpty()) {
+                for (Company c : companyList) {
+                    createOAHKCW013ByERPAPM(c.getCompany(), "5");
+                }
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            log4j.error(ex);
+        } finally {
+            companyList = null;
+        }
+        log4j.info("ERP-APM826费用类立账申请抛转EFGP签核轮询结束");
     }
 
     @Schedule(minute = "*/11", hour = "7-23", persistent = false)
@@ -1980,7 +2000,7 @@ public class TimerBean {
         }
     }
 
-    private void createOAHKCW013ByERPAPM820(String company) {
+    private void createOAHKCW013ByERPAPM(String company, String aptypType) {
         HKCW013Model hm;
         HKCW013DetailModel dm;
         List<HKCW013DetailModel> detailList = new ArrayList<>();
@@ -1988,12 +2008,12 @@ public class TimerBean {
         details.put("Detail", detailList);
         try {
             apmaphBean.setCompany(company);
-            List<Apmaph> apmaphList = apmaphBean.findNeedThrow("0");
+            List<Apmaph> apmaphList = apmaphBean.findNeedThrow(aptypType);
             //加入APM826
-            List<Apmaph> apmaph826List = apmaphBean.findNeedThrow("5");
-            for (Apmaph apmh826 : apmaph826List) {
-                apmaphList.add(apmh826);
-            }
+//            List<Apmaph> apmaph826List = apmaphBean.findNeedThrow("5");
+//            for (Apmaph apmh826 : apmaph826List) {
+//                apmaphList.add(apmh826);
+//            }
             List<Apmapd> apmapdList;
             int i;
             BigDecimal sumapamtfs;
@@ -2135,11 +2155,11 @@ public class TimerBean {
                         hm.setCmp_sum_tax(sumtax.setScale(2, BigDecimal.ROUND_HALF_UP));
                         hm.setTotalfs(sumapamtfs.add(sumtaxfs).subtract(sumbilnum8fs).setScale(2, BigDecimal.ROUND_HALF_UP));
                         hm.setTotal(sumapamt.add(sumtax).subtract(sumbilnum8).setScale(2, BigDecimal.ROUND_HALF_UP));
-                        workFlowBean.initUserInfo(h.getUserno());
                         //大写金额
                         hm.setAmountInWords(workFlowBean.number2CNMonetaryUnit(hm.getTotal()));
                         // 构建表单实例
                         String formInstance = workFlowBean.buildXmlForEFGP("HK_CW013", hm, details);
+                        workFlowBean.initUserInfo(h.getUserno());
                         String subject = "费用类请款申请：" + hm.getApno() + ",厂商：" + hm.getVdrna() + ",请款金额：" + hm.getTotal();
                         String msg = workFlowBean.invokeProcess(workFlowBean.HOST_ADD, workFlowBean.HOST_PORT,
                                 "PKG_HK_CW013", formInstance, subject);
@@ -3797,7 +3817,8 @@ public class TimerBean {
                             cd.setCdrdate(pd.getAskdate());
                             cd.setTramts(pd.getTramts());
                             cd.setDrecsta("10");
-                            cd.setUnprisrccode('1');
+                            //cd.setUnprisrccode('1');
+                            cd.setUnprisrccode('0');
                             cd.setNcodeCD("WXVN");
                             addedCdrdmas.add(cd);
                             // 计算合计金额

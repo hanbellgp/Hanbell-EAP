@@ -75,6 +75,24 @@ public class CompanyBean extends SuperEJBForEAP<Company> {
         }
     }
 
+    public List<Company> findByInitAPM820Process() {
+        Query query = getEntityManager().createNamedQuery("Company.findByInitAPM820Process");
+        try {
+            return query.getResultList();
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    public List<Company> findByInitAPM826Process() {
+        Query query = getEntityManager().createNamedQuery("Company.findByInitAPM826Process");
+        try {
+            return query.getResultList();
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
     public List<Company> findByInitCDR220Process() {
         Query query = getEntityManager().createNamedQuery("Company.findByInitCDR220Process");
         try {

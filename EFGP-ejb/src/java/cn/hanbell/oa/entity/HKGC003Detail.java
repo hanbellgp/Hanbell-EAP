@@ -81,6 +81,9 @@ public class HKGC003Detail implements Serializable {
     @Size(max = 255)
     @Column(name = "formSerialNumber")
     private String formSerialNumber;
+    @Size(max = 255)
+    @Column(name = "inwareh")
+    private String inwareh;
 
     public HKGC003Detail() {
     }
@@ -223,6 +226,14 @@ public class HKGC003Detail implements Serializable {
     @Override
     public String toString() {
         return "cn.hanbell.oa.entity.HKGC003Detail[ oid=" + oid + " ]";
+    }
+
+    public String getInwareh() {
+        return inwareh;
+    }
+
+    public void setInwareh(String inwareh) {
+        this.inwareh = inwareh;
     }
 
 }

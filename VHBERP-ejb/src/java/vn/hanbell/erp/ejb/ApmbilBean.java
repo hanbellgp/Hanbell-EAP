@@ -233,7 +233,6 @@ public class ApmbilBean extends SuperEJBForERP<Apmbil> {
             mailBean.setMailContent(
                     "OA--越南费用请款单单号：" + psn + "抛转失败，异常：" + ex);
             mailBean.notify(new ErrorMailNotify());
-            ex.printStackTrace();
             log4j.error(ex);
             throw new RuntimeException(ex);
         }
