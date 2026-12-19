@@ -33,6 +33,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "Company.findByHasEAM", query = "SELECT c FROM Company c WHERE c.hasEAM = 1"),
     @NamedQuery(name = "Company.findByHasKPI", query = "SELECT c FROM Company c WHERE c.hasKPI = 1"),
     @NamedQuery(name = "Company.findByInitAPM811Process", query = "SELECT c FROM Company c WHERE c.initAPM811Process = true"),
+    @NamedQuery(name = "Company.findByInitAPM820Process", query = "SELECT c FROM Company c WHERE c.initAPM820Process = true"),
+    @NamedQuery(name = "Company.findByInitAPM826Process", query = "SELECT c FROM Company c WHERE c.initAPM826Process = true"),
     @NamedQuery(name = "Company.findByInitCDR220Process", query = "SELECT c FROM Company c WHERE c.initCDR220Process = true"),
     @NamedQuery(name = "Company.findByStatus", query = "SELECT c FROM Company c WHERE c.status = :status")})
 public class Company extends SuperEntity {
@@ -80,6 +82,10 @@ public class Company extends SuperEntity {
     private Boolean hasBSC;
     @Column(name = "initAPM811Process")
     private Boolean initAPM811Process;
+    @Column(name = "initAPM820Process")
+    private Boolean initAPM820Process;
+    @Column(name = "initAPM826Process")
+    private Boolean initAPM826Process;
     @Column(name = "initCDR220Process")
     private Boolean initCDR220Process;
     @Size(max = 200)
@@ -252,6 +258,22 @@ public class Company extends SuperEntity {
     @Override
     public String toString() {
         return "cn.hanbell.eap.entity.Company[ id=" + id + " ]";
+    }
+
+    public Boolean getInitAPM820Process() {
+        return initAPM820Process;
+    }
+
+    public void setInitAPM820Process(Boolean initAPM820Process) {
+        this.initAPM820Process = initAPM820Process;
+    }
+
+    public Boolean getInitAPM826Process() {
+        return initAPM826Process;
+    }
+
+    public void setInitAPM826Process(Boolean initAPM826Process) {
+        this.initAPM826Process = initAPM826Process;
     }
 
 }

@@ -5,6 +5,7 @@ import cn.hanbell.oa.ejb.HKFW006Bean;
 import cn.hanbell.oa.ejb.HZJS034DetailBean;
 import cn.hanbell.oa.ejb.VHFW001DetailBean;
 import cn.hanbell.oa.ejb.VHFW002Bean;
+import cn.hanbell.oa.ejb.VHFW003Bean;
 import cn.hanbell.oa.ejb.VHFW004Bean;
 import javax.ejb.EJB;
 import javax.ejb.Stateless;
@@ -13,6 +14,7 @@ import javax.jws.WebParam;
 import javax.jws.WebService;
 import javax.jws.soap.SOAPBinding;
 import org.apache.logging.log4j.LogManager;
+import vn.hanbell.erp.ejb.CdrbrhadBean;
 import vn.hanbell.erp.ejb.CdrlnhadBean;
 import vn.hanbell.erp.ejb.InvhadBean;
 
@@ -37,6 +39,8 @@ public class CRMWebService {
     @EJB
     private VHFW002Bean vhfw002Bean;
     @EJB
+    private VHFW003Bean vhfw003Bean;
+    @EJB
     private VHFW004Bean vhfw004Bean;
     @EJB
     private HZJS034DetailBean hzjs034DetailBean;
@@ -47,6 +51,9 @@ public class CRMWebService {
     private InvhadBean VHBinvhadBean;
     @EJB
     private CdrlnhadBean VHBcdrlnhadBean;
+    @EJB
+    private CdrbrhadBean VHBcdrbrhadBean;
+
 
     private final org.apache.logging.log4j.Logger log4j = LogManager.getLogger();
 
@@ -124,6 +131,52 @@ public class CRMWebService {
             ret = vhfw002Bean.updateSERBQ(psn);
         } catch (Exception ex) {
             log4j.error(String.format("执行%s:参数%s时异常", "updateCRMSERBQFromOASERI12", psn), ex);
+        }
+        if (ret) {
+            return "200";
+        } else {
+            return "404";
+        }
+    }
+
+    //越南退货通知单
+    @WebMethod(operationName = "updateCRMREPTDByOAVHFW003")
+    public String updateCRMREPTDByOAVHFW003(@WebParam(name = "psn") String psn) {
+        Boolean ret = false;
+        try {
+            ret = vhfw003Bean.updateReptdByOAVHFW003(psn);
+        } catch (Exception ex) {
+            log4j.error(String.format("执行%s:参数%s时异常", "updateCRMREPTDByOAHKFW006", psn), ex);
+        }
+        if (ret) {
+            return "200";
+        } else {
+            return "404";
+        }
+    }
+
+    @WebMethod(operationName = "createVHBCDRN30ByOAVHFW003CDRN30")
+    public String createVHBCDRN30ByOAVHFW003CDRN30(@WebParam(name = "psn") String psn) {
+        Boolean ret = false;
+        try {
+            ret = VHBcdrbrhadBean.initByOAVHFW003(psn);
+        } catch (Exception ex) {
+            throw ex;
+        }
+        if (ret) {
+            return "200";
+        } else {
+            return "404";
+        }
+    }
+
+    @WebMethod(operationName = "createINV310ByOAVHFW003INV310")
+    public String createINV310ByOAVHFW003INV310(@WebParam(name = "psn") String psn) {
+        Boolean ret = false;
+        try {
+            ret = VHBinvhadBean.initByOAVHFW003(psn);
+        } catch (Exception ex) {
+            throw ex;
         }
         if (ret) {
             return "200";

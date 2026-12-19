@@ -175,12 +175,12 @@ public class CdrlnhadBean extends SuperEJBForERP<Cdrlnhad> {
             cdrlnhad.setIndate(trdate);
             cdrlnhad.setStatus('N');
             cdrlnhad.setPrtcnt((short) 0);
-            cdrlnhad.setLnwareh("JCZC");
+            cdrlnhad.setLnwareh("W99");
             cdrlnhad.setProno(prono);
             cdrlnhad.setShptrseq((short) 1);
-            cdrlnhad.setTax('4');
+            cdrlnhad.setTax('1');
             cdrlnhad.setTaxrate(BigDecimal.ZERO);
-            cdrlnhad.setCoin("RMB");
+            cdrlnhad.setCoin("VND");
             cdrlnhad.setRatio(BigDecimal.ONE);
             cdrlnhad.setShpamts(BigDecimal.ZERO);
             cdrlnhad.setTaxamts(BigDecimal.ZERO);
