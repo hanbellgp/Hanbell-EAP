@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
-    <property name="createdBy">Eclipse BIRT 设计器 V4.5.0.v201506092134 构建 &lt;@建立@></property>
+    <property name="createdBy">Eclipse BIRT Designer Version 4.6.0.v201606072122</property>
     <property name="units">in</property>
     <property name="iconFile">/templates/blank_report.gif</property>
     <property name="layoutPreference">fixed layout</property>
@@ -899,13 +899,13 @@ return false;
                 <property name="width">1.3020833333333333in</property>
             </column>
             <column id="231">
-                <property name="width">1.3020833333333333in</property>
+                <property name="width">1.173in</property>
             </column>
             <column id="639">
                 <property name="width">0.7708333333333334in</property>
             </column>
             <column id="232">
-                <property name="width">1.0208333333333333in</property>
+                <property name="width">1.15in</property>
             </column>
             <column id="646">
                 <property name="width">0.5in</property>
@@ -1035,6 +1035,7 @@ return false;
                 </cell>
                 <cell id="797">
                     <data id="1075">
+                        <property name="fontSize">9pt</property>
                         <property name="dataSet">dataDetail</property>
                         <list-property name="boundDataColumns">
                             <structure>
@@ -2485,7 +2486,7 @@ return false;
                 S6s7y4s9TtLtbSEzTeRMH2qATk4+lfH+pXsup6ldX8pzLczNKc+pOa+q9N+HPhrR9J1HTrK0kitdRQJc
                 HzWLMozwDnI6ms3/AIUr4I/6B8//AIEyf40AmkWPCfiDwpoPhPS9M/4SDTA9vbqH/wBJT72Mt39Sa7K0
                 u4L61jurSRJ4JV3JJGwKsPUGuE/4Ul4H/wCgdP8A+BUn+NdzYWUOm6fb2NnGI7a3QRxrnoo4FMk//9k=
-            </property>
+</property>
         </structure>
     </list-property>
 </report>
